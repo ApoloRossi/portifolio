@@ -116,6 +116,22 @@
   .focus h3 { font: 500 13px/1.3 var(--font-mono); color: var(--text); margin-bottom: 10px; letter-spacing: 0.02em; }
   .focus p { color: var(--muted); font-size: 0.9375rem; line-height: 1.6; }
 
+  /* projects */
+  .projects { display: grid; gap: 24px; }
+  .project { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 28px; }
+  .project-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 6px; }
+  .project-head h3 { font-size: 1.5rem; }
+  .project-meta { font: 500 12.5px/1.5 var(--font-mono); color: var(--muted); }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .project-tags li { font: 500 11.5px/1 var(--font-mono); color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+  .project-summary { color: var(--muted); max-width: 66ch; margin-top: 14px; }
+  .project-summary strong { color: var(--text); font-weight: 500; }
+  .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .areas h4 { font: 500 13px/1.4 var(--font-mono); color: var(--text); margin: 0 0 8px; letter-spacing: 0.02em; }
+  .areas h4::before { content: "▸ "; color: var(--accent); }
+  .areas p { color: var(--muted); font-size: 0.9375rem; line-height: 1.6; }
+  .areas .wide { grid-column: 1 / -1; }
+
   /* stack */
   .stack-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px 24px; padding-block: 20px; border-top: 1px solid var(--line); }
   .stack-row:first-child { border-top: 0; padding-top: 0; }
@@ -150,6 +166,7 @@
   @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 56px 48px; }
     .focus { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .areas { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
     .section { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 52px; }
@@ -158,6 +175,7 @@
     .stack-row h3 { padding-top: 0; }
     .when { padding-top: 0; }
     .now { margin-top: 0; margin-left: 10px; }
+    .project { padding: 22px 18px; }
   }
   @media (max-width: 560px) {
     .brand { display: none; }
@@ -174,6 +192,7 @@
     <nav aria-label="Primary">
       <ul>
         <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#stack">Stack</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
@@ -190,7 +209,8 @@
         <h1 id="hero-title">I build Android apps that hold up under <em>100 million</em> users.</h1>
         <p class="lede">Nine years of <strong>Kotlin</strong>, <strong>Jetpack Compose</strong> and clean architecture, with a focus on performance, scale and code that teams can keep shipping.</p>
         <div class="actions">
-          <a class="btn primary" href="#experience">See experience</a>
+          <a class="btn primary" href="#projects">See projects</a>
+          <a class="btn" href="#experience">Experience</a>
           <a class="btn" href="#stack">Tech stack</a>
         </div>
         <dl class="facts">
@@ -245,6 +265,82 @@
       </div>
     </section>
 
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <p class="label">// projects</p>
+      <div>
+        <h2 id="projects-title">Apps I helped build.</h2>
+        <div class="projects">
+
+          <article class="project" aria-labelledby="proj-itau">
+            <div class="project-head">
+              <h3 id="proj-itau">Itaú banking apps</h3>
+              <span class="project-meta">via CI&amp;T · 2019 – 2026 · ~7 years</span>
+            </div>
+            <p class="project-summary">The mobile apps of Itaú, one of the largest banks in Latin America, used by <strong>50M+ active customers</strong>. I worked both in product squads, on the flows customers touch every day, and in the bank's <strong>performance team</strong>, which looked after app health across every team.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Modularization</li><li>Perfetto</li><li>LeakCanary</li><li>Android Profiler</li>
+            </ul>
+            <div class="areas">
+              <div>
+                <h4>Login</h4>
+                <p>Authentication and entry flows, the first screen every customer sees, where speed and reliability matter most.</p>
+              </div>
+              <div>
+                <h4>Home</h4>
+                <p>The main screen of the app, balancing many product modules while keeping it fast to load and smooth to scroll.</p>
+              </div>
+              <div>
+                <h4>Open Finance</h4>
+                <p>Flows for customers to connect and share data with other institutions under Brazil's Open Finance regulation.</p>
+              </div>
+              <div>
+                <h4>Pix</h4>
+                <p>Brazil's instant payment system, one of the most used and most critical flows in the app.</p>
+              </div>
+              <div class="wide">
+                <h4>Bank-wide performance team</h4>
+                <p>Investigated performance across the whole app and raised issues with the teams that owned them: memory leaks found with LeakCanary, and jank, slow startup and slow screens traced with Perfetto. Turned those findings into concrete fixes and guidance that squads across the bank could act on.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="proj-textnow">
+            <div class="project-head">
+              <h3 id="proj-textnow">TextNow</h3>
+              <span class="project-meta">via BairesDev · 2026</span>
+            </div>
+            <p class="project-summary">A calling and messaging app with <strong>100M+ users</strong>. I joined as an Android engineer and, within a few months, was also <strong>shipping on iOS</strong>, working on messaging features across both platforms.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Swift / iOS</li><li>Telemetry</li><li>End-to-end tests</li><li>A/B experiments</li>
+            </ul>
+            <div class="areas">
+              <div>
+                <h4>Link detection</h4>
+                <p>Ran the Android experiment that made full addresses and links inside messages tappable.</p>
+              </div>
+              <div>
+                <h4>Link previews</h4>
+                <p>Sending and receiving rich previews on Android, with safe browsing and image checks, then aligned look and behavior across Android and iOS with end-to-end tests on both.</p>
+              </div>
+              <div>
+                <h4>Duplicate sends</h4>
+                <p>Owned the client side on both platforms, from the telemetry that showed where duplicates came from to an idempotency key on send. It now blocks almost all duplicate texts.</p>
+              </div>
+              <div>
+                <h4>Global search (iOS)</h4>
+                <p>Reworked how customers search, so they find people and messages faster and with fewer taps.</p>
+              </div>
+              <div class="wide">
+                <h4>Everyday polish</h4>
+                <p>Many smaller fixes on the conversation list, empty states and message status.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="stack" aria-labelledby="stack-title">
       <p class="label">// stack</p>
       <div>
@@ -277,7 +373,7 @@
           <div class="stack-row">
             <h3>Performance &amp; quality</h3>
             <div class="chips">
-              <span class="chip">Perfetto</span><span class="chip">Android Profiler</span><span class="chip">Leak detection</span><span class="chip">Main-thread optimization</span><span class="chip">JUnit</span><span class="chip">MockK</span><span class="chip">Espresso</span><span class="chip">UIAutomator</span>
+              <span class="chip">Perfetto</span><span class="chip">Android Profiler</span><span class="chip">LeakCanary</span><span class="chip">Main-thread optimization</span><span class="chip">JUnit</span><span class="chip">MockK</span><span class="chip">Espresso</span><span class="chip">UIAutomator</span>
             </div>
           </div>
           <div class="stack-row">
