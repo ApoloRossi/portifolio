@@ -130,6 +130,9 @@
   .areas h4 { font: 500 13px/1.4 var(--font-mono); color: var(--text); margin: 0 0 8px; letter-spacing: 0.02em; }
   .areas h4::before { content: "▸ "; color: var(--accent); }
   .areas p { color: var(--muted); font-size: 0.9375rem; line-height: 1.6; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+  .shots img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+  .shots-note { font: 400 12px/1.4 var(--font-mono); color: var(--muted); margin-top: 10px; }
   .areas .wide { grid-column: 1 / -1; }
 
   /* stack */
@@ -167,6 +170,8 @@
     .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 56px 48px; }
     .focus { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .areas { grid-template-columns: minmax(0, 1fr); }
+    .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { width: 46%; flex: 0 0 46%; scroll-snap-align: start; }
   }
   @media (max-width: 760px) {
     .section { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 52px; }
@@ -280,6 +285,12 @@
             <ul class="project-tags" aria-label="Technologies">
               <li>Kotlin</li><li>Jetpack Compose</li><li>Modularization</li><li>Perfetto</li><li>LeakCanary</li><li>Android Profiler</li>
             </ul>
+            <div class="shots">
+              <img src="images/itau-login.jpg" alt="Itaú app login screen" width="480" height="854" loading="lazy">
+              <img src="images/itau-home.jpg" alt="Itaú app home with search and shortcuts" width="480" height="854" loading="lazy">
+              <img src="images/itau-products.jpg" alt="Itaú app products menu" width="480" height="854" loading="lazy">
+            </div>
+            <p class="shots-note">Screenshots from the Itaú App Store listing.</p>
             <div class="areas">
               <div>
                 <h4>Login</h4>
@@ -313,6 +324,12 @@
             <ul class="project-tags" aria-label="Technologies">
               <li>Kotlin</li><li>Jetpack Compose</li><li>Swift / iOS</li><li>Telemetry</li><li>End-to-end tests</li><li>A/B experiments</li>
             </ul>
+            <div class="shots">
+              <img src="images/textnow-messages.jpg" alt="TextNow conversation screen" width="480" height="854" loading="lazy">
+              <img src="images/textnow-number.jpg" alt="TextNow phone number picker" width="480" height="854" loading="lazy">
+              <img src="images/textnow-users.jpg" alt="TextNow promo: 100M+ users" width="480" height="854" loading="lazy">
+            </div>
+            <p class="shots-note">Screenshots from the TextNow App Store listing.</p>
             <div class="areas">
               <div>
                 <h4>Link detection</h4>
